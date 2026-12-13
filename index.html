@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brew & Barrow | Specialty Coffee & Bakery</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="navbar">
+        <a href="#" class="logo">Brew & Barrow</a>
+
+        <nav class="nav-links" id="navLinks">
+            <a href="#menu">Menu</a>
+            <a href="#about">Our Story</a>
+            <a href="#visit">Visit Us</a>
+        </nav>
+
+        <div class="nav-actions">
+            <button class="btn-primary" id="bookBtn">Book a Table</button>
+            <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">&#9776;</button>
+
+        </div>
+
+        
+
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <span class="badge">Small-Batch Roastery & Bakery</span>
+            <h1>Crafted Slowly.<br>Poured Fresh.</h1>
+            <p>Single-origin pour-overs, house-baked sourdough, and quiet corners made for lingering.</p>
+            <div class="hero-buttons">
+                <a href="#menu" class="btn-primary">Explore Menu</a>
+                <a href="#visit" class="btn-secondary">Find Our Café</a>
+            </div>
+        </div>
+
+        <div class="hero-visual">
+            <img src="https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=900&q=80" alt="Latte art poured fresh at Brew & Barrow">
+            <div class="hero-float-card">
+                <strong>Freshly Roasted</strong>
+                <span>Daily at 6:30 AM • Colombo</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="story-section reveal" id="about">
+        <div class="story-text">
+            <span class="badge">Our Story</span>
+            <h2>Roasted in Small Batches, Baked Before Dawn.</h2>
+            <p>Brew & Barrow started with a simple idea: pair traceable single-origin coffee with slow-fermented sourdough in a space build for unhurried mornings.</p>
+            <div class="story-stats">
+                <div>
+                    <strong>100%</strong>
+                    <span>Direct-Trade Beans</span>
+                </div>
+                <div>
+                    <strong>36 Hr</strong>
+                    <span>Sourdough Ferment</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="story-gallery">
+            <div class="gallery-frame tall">
+                <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=800&q=80" alt="Pour-over coffee brewing at Brew & Barrow">
+            </div>
+            <div class="gallery-frame">
+                <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=800&q=80" alt="Freshly baked sourdough loaves">
+            </div>
+            <div class="gallery-frame">
+                <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=800&q=80" alt="Warm sunlit cafe seating">
+            </div>
+        </div>
+    </section>
+    <section class="menu-section" id="menu">
+        <div class="section-header">
+            <span class="badge">Daily Offerings</span>
+            <h2>Fresh From the Bar & Oven</h2>
+            <p>Click a category to filter what we are pouring and baking today.</p>
+        </div>
+
+        <div class="filter-buttons" id="filterButtons">
+            <button class="filter-btn active" data-category="all">All</button>
+            <button class="filter-btn" data-category="coffee">Coffee</button>
+            <button class="filter-btn" data-category="bakery">Bakery</button>
+        </div>
+
+        <div class="menu-grid" id="menuGrid">
+            <div class="">
+        </div>
+    </section>
+
+    <footer class="footer reveal" id="visit">
+        <div>
+            <h3>Brew & Barrow</h3>
+            <p>42 Mill Lane, Colombo • Open Daily 7:00 AM – 6:00 PM</p>
+        </div>
+        <button class="btn-secondary" id="footerBookBtn">Reserve a Spot</button>
+    </footer>
+
+    <div class="modal-backdrop" id="bookingModal" aria-hidden="true">
+        <div class="modal-card">
+            <button class="modal-close" id="closeModalBtn" aria-label="Close modal">&times;</button>
+            <span class="badge">Table Reservation</span>
+            <h3>Book at Brew & Barrow</h3>
+            <p>Tell us your name and preferred time—we will hold a spot for you.</p>
+
+            <form id="bookingForm">
+                <label for="guestName">Your Name</label>
+                <input type="text" id="guestName" placeholder="e.g., Nimal Perera" required>
+
+                <label for="guestTime">Preferred Time</label>
+                <input type="time" id="guestTime" value="09:30" required>
+                <button type="submit" class="btn-primary modal-submit">Confirm Request</button>
+            </form>
+
+            <p class="booking-status" id="bookingStatus"></p>
+        </div>
+    </div>
+    <div class="modal-backdrop" id="itemModal" aria-hidden="true">
+        <div class="modal-card">
+            <button class="modal-close" id="closeItemModalBtn" aria-label="Close item details">&times;</button>
+            <span class="badge" id="itemCategory">Category</span>
+            <h3 id="itemTitle">Item Name</h3>
+            <p class="price" id="itemPrice" style="margin-bottom: 12px;">$0.00</p>
+            <p id="itemNotes">Tasting notes go here.</p>
+        </div>
+    </div>
+
+
+    <script src="script.js"></script>
+</body>
+</html>

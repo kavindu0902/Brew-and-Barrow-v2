@@ -1,0 +1,537 @@
+/* 1. COLOR PALETTE & RESET */
+html {
+  scroll-behavior: smooth;
+}
+
+:root {
+  --bg-cream: #f7f3ed;
+  --espresso: #231914;
+  --terracotta: #b85d3b;
+  --terracotta-dark: #96482b;
+  --text-muted: #5c4d44;
+  --white: #ffffff;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: var(--bg-cream);
+  color: var(--espresso);
+  line-height: 1.6;
+}
+
+/* 2. NAVIGATION BAR */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 8%;
+  background-color: rgba(247, 243, 237, 0.95);
+  border-bottom: 1px solid rgba(35, 25, 20, 0.08);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--espresso);
+  text-decoration: none;
+  letter-spacing: -0.5px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 32px;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: var(--espresso);
+  font-weight: 500;
+  transition: color 0.25s ease;
+}
+
+.nav-links a:hover {
+  color: var(--terracotta);
+}
+
+/* 3. BUTTONS & MICRO-ANIMATIONS */
+.btn-primary, .btn-secondary {
+  display: inline-block;
+  padding: 12px 24px;
+  border-radius: 50px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-decoration: none;
+  cursor: pointer;
+  border: none;
+  /* Makes color and movement changes smooth */
+  transition: transform 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.btn-primary {
+  background-color: var(--terracotta);
+  color: var(--white);
+}
+
+.btn-primary:hover {
+  background-color: var(--terracotta-dark);
+  /* Lifts the button up by 3 pixels on hover */
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(184, 93, 59, 0.25);
+}
+
+.btn-secondary {
+  background-color: transparent;
+  color: var(--espresso);
+  border: 1.5px solid var(--espresso);
+}
+
+.btn-secondary:hover {
+  background-color: var(--espresso);
+  color: var(--bg-cream);
+  transform: translateY(-3px);
+}
+
+/* 4. HERO SECTION & ENTRANCE ANIMATION */
+.hero {
+  min-height: 85vh;
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 48px;
+  align-items: center;
+  padding: 60px 8%;
+  background: linear-gradient(135deg, #f7f3ed 0%, #ebe2d5 100%);
+}
+
+.hero-visual {
+  position: relative;
+  animation: fadeUp 1.1s ease forwards;
+}
+
+.hero-visual img {
+  width: 100%;
+  height: 460px;
+  object-fit: cover;
+  border-radius: 24px;
+  box-shadow: 0 22px 45px rgba(35, 25, 20, 0.14);
+}
+
+.hero-float-card {
+  position: absolute;
+  bottom: 24px;
+  left: -24px;
+  background-color: var(--white);
+  padding: 14px 20px;
+  border-radius: 14px;
+  box-shadow: 0 12px 28px rgba(35, 25, 20, 0.12);
+  animation: floatSlow 4s ease-in-out infinite;
+}
+
+.hero-float-card strong {
+  display: block;
+  font-size: 0.95rem;
+  color: var(--espresso);
+}
+
+.hero-float-card span {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+.hero-content {
+  max-width: 650px;
+  /* Runs our custom fadeUp animation when the page loads */
+  animation: fadeUp 0.9s ease forwards;
+}
+
+.badge {
+  display: inline-block;
+  background-color: rgba(184, 93, 59, 0.12);
+  color: var(--terracotta);
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  margin-bottom: 18px;
+}
+
+.hero h1 {
+  font-size: 4rem;
+  line-height: 1.1;
+  margin-bottom: 20px;
+  letter-spacing: -1.5px;
+}
+
+.hero p {
+  font-size: 1.15rem;
+  color: var(--text-muted);
+  margin-bottom: 32px;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 16px;
+}
+
+/* Keyframes define the start and end states of an animation */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 5. MENU SECTION */
+.menu-section {
+  padding: 80px 8%;
+}
+
+.section-header {
+  max-width: 560px;
+  margin-bottom: 32px;
+}
+
+.section-header h2 {
+  font-size: 2.3rem;
+  line-height: 1.15;
+  margin-bottom: 10px;
+}
+
+.section-header p {
+  color: var(--text-muted);
+}
+
+.filter-buttons {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 36px;
+  flex-wrap: wrap;
+}
+
+.filter-btn {
+  padding: 9px 20px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(35, 25, 20, 0.2);
+  background-color: transparent;
+  color: var(--espresso);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.filter-btn:hover {
+  border-color: var(--terracotta);
+  color: var(--terracotta);
+}
+
+.filter-btn.active {
+  background-color: var(--espresso);
+  border-color: var(--espresso);
+  color: var(--bg-cream);
+}
+
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 24px;
+}
+
+.menu-card {
+  background-color: var(--white);
+  border-radius: 16px;
+  padding: 24px;
+  border: 1px solid rgba(35, 25, 20, 0.08);
+  box-shadow: 0 6px 18px rgba(35, 25, 20, 0.04);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.menu-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 14px 28px rgba(35, 25, 20, 0.09);
+}
+
+.menu-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.menu-card h3 {
+  font-size: 1.15rem;
+}
+
+.price {
+  font-weight: 700;
+  color: var(--terracotta);
+}
+
+.menu-card p {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+/* 6. SCROLL REVEAL ANIMATION */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.65s ease, transform 0.65s ease;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* 7. FOOTER */
+.footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding: 40px 8%;
+  border-top: 1px solid rgba(35, 25, 20, 0.1);
+  background-color: #efe8de;
+}
+
+.footer p {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+/* 8. MODAL POPUP */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(35, 25, 20, 0.55);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 200;
+}
+
+.modal-backdrop.open {
+  display: flex;
+}
+
+.modal-card {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  background-color: var(--bg-cream);
+  padding: 28px;
+  border-radius: 20px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+  animation: fadeUp 0.3s ease forwards;
+}
+
+.modal-close {
+  position: absolute;
+  top: 16px;
+  right: 18px;
+  background: transparent;
+  border: none;
+  font-size: 1.6rem;
+  line-height: 1;
+  cursor: pointer;
+  color: var(--espresso);
+}
+
+.modal-card h3 {
+  font-size: 1.5rem;
+  margin-bottom: 6px;
+}
+
+.modal-card > p {
+  color: var(--text-muted);
+  font-size: 0.92rem;
+  margin-bottom: 18px;
+}
+
+#bookingForm {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+#bookingForm label {
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+#bookingForm input {
+  padding: 11px 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(35, 25, 20, 0.2);
+  background-color: var(--white);
+  font-size: 0.95rem;
+}
+
+.modal-submit {
+  margin-top: 8px;
+  width: 100%;
+}
+
+.booking-status {
+  margin-top: 14px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--terracotta-dark);
+}
+
+/* 9. CLICKABLE MENU CARDS */
+.menu-card {
+  cursor: pointer;
+}
+
+/* 10. RESPONSIVE MOBILE NAVIGATION */
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.menu-toggle {
+  display: none;
+  background: transparent;
+  border: 1.5px solid rgba(35, 25, 20, 0.2);
+  border-radius: 10px;
+  padding: 6px 12px;
+  font-size: 1.3rem;
+  color: var(--espresso);
+  cursor: pointer;
+}
+
+.story-section {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  align-items: center;
+  gap: 48px;
+  padding: 80px 8%;
+  background-color: var(--white);
+}
+
+.story-text h2 {
+  font-size: 2.3rem;
+  line-height: 1.15;
+  margin-bottom: 16px;
+}
+
+.story-text p {
+  color: var(--text-muted);
+  margin-bottom: 28px;
+}
+
+.story-stats {
+  display: flex;
+  gap: 36px;
+}
+
+.story-stats strong {
+  display: block;
+  font-size: 1.7rem;
+  color: var(--terracotta);
+}
+
+.story-stats span {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.story-gallery {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.gallery-frame {
+  border-radius: 16px;
+  overflow: hidden; /* Keeps zoomed image neatly inside rounded corners */
+  height: 190px;
+}
+
+.gallery-frame.tall {
+  grid-row: span 2;
+  height: 100%;
+}
+
+.gallery-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.gallery-frame:hover img {
+  transform: scale(1.07); /* Smooth slow zoom on hover */
+}
+
+/* Styles inside this block only apply on screens 768px wide or smaller */
+@media (max-width: 768px) {
+  .hero h1 {
+    font-size: 2.7rem;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
+  .nav-links {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background-color: var(--bg-cream);
+    flex-direction: column;
+    gap: 16px;
+    padding: 0 8%;
+    max-height: 0;
+    overflow: hidden;
+    border-bottom: 1px solid transparent;
+    transition: max-height 0.35s ease, padding 0.35s ease;
+  }
+
+  .nav-links.active {
+    max-height: 220px;
+    padding: 20px 8%;
+    border-bottom-color: rgba(35, 25, 20, 0.1);
+  }
+
+  .story-section {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    grid-template-columns: 1fr;
+    padding-top: 40px;
+  }
+
+  .hero-visual img {
+    height: 320px;
+  }
+
+  .hero-float-card {
+    left: 16px;
+  }
+}
